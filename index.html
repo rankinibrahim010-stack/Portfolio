@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bran D | Lead technical Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="selection:bg-[#c5a47e] selection:text-black">
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <!-- HUD FRAME -->
+    <div class="hud-corner top-0 left-0">
+        <div class="mono text-[10px] tracking-[0.4em] opacity-40">SYSTEM STATUS: OPTIMIZED</div>
+        <div class="hud-line w-32"></div>
+    </div>
+    <div class="hud-corner top-0 right-0 text-right">
+        <div class="mono text-[10px] tracking-[0.4em] opacity-40">LOCATION: GLOBAL_ARCHITECT</div>
+        <div class="hud-line w-32 ml-auto"></div>
+    </div>
+
+    <!-- MAIN NAV -->
+    <nav class="fixed top-0 w-full z-[1000] border-b border-white/5 py-4 md:py-6 px-6 md:px-10 flex justify-between items-center backdrop-blur-md bg-[#080808]/80">
+        <a href="#" class="text-xl md:text-2xl font-black text-main tracking-tighter" id="home-trigger">BRAN <span class="accent">D</span><span class="text-main">_</span></a>
+        
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex gap-12 font-bold text-xs uppercase tracking-[0.3em]">
+            <button onclick="scrollToSlide(0)" class="hover:text-[#c5a47e] transition nav-link" data-index="0">ABOUT</button>
+            <button onclick="scrollToSlide(1)" class="hover:text-[#c5a47e] transition nav-link" data-index="1">THE STUDIO</button>
+            <button onclick="scrollToSlide(2)" class="hover:text-[#c5a47e] transition nav-link" data-index="2">SPECIALIZATION</button>
+            <button onclick="scrollToSlide(3)" class="hover:text-[#c5a47e] transition nav-link" data-index="3">WHY US</button>
+            <button onclick="scrollToSlide(4)" class="hover:text-[#c5a47e] transition nav-link" data-index="4">CONNECT</button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="md:hidden text-main text-2xl">
+            <i class="fas fa-bars" id="menu-icon"></i>
+        </button>
+    </nav>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 z-[1100] bg-[#080808]/95 backdrop-blur-xl hidden flex-col items-center justify-center gap-8 md:hidden">
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-main text-3xl">
+            <i class="fas fa-times"></i>
+        </button>
+        <button onclick="handleMobileNav(0)" class="text-2xl font-black uppercase tracking-widest text-main hover:text-[#c5a47e]">ABOUT</button>
+        <button onclick="handleMobileNav(1)" class="text-2xl font-black uppercase tracking-widest text-main hover:text-[#c5a47e]">THE STUDIO</button>
+        <button onclick="handleMobileNav(2)" class="text-2xl font-black uppercase tracking-widest text-main hover:text-[#c5a47e]">SPECIALIZATION</button>
+        <button onclick="handleMobileNav(3)" class="text-2xl font-black uppercase tracking-widest text-main hover:text-[#c5a47e]">WHY US</button>
+        <button onclick="handleMobileNav(4)" class="text-2xl font-black uppercase tracking-widest text-main hover:text-[#c5a47e]">CONNECT</button>
+    </div>
+
+    <!-- HORIZONTAL CONTAINER -->
+    <div class="h-scroll-container" id="scroll-container">
+        
+        <!-- SLIDE 1: HERO -->
+        <section class="section-slide">
+            <div class="max-w-4xl text-center relative">
+                <div class="mono text-[#c5a47e] text-sm mb-6 tracking-widest uppercase font-bold">Lead Technical Developer</div>
+                <h1 class="text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-tight">
+                    BRAN <span class="accent">D</span>
+                </h1>
+                <p class="text-lg md:text-2xl font-bold text-muted max-w-3xl mx-auto leading-relaxed">
+                    Engineering high-impact infrastructure and driving strategic growth for the next generation of gaming communities. Specialized in technical architecture and digital promotion.
+                </p>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: THE STUDIO -->
+        <section class="section-slide align-top-mobile">
+            <div class="glass-card max-w-5xl relative overflow-hidden">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-black mb-6 uppercase">
+                            <span class="text-muted text-2xl">The</span> Studio
+                        </h2>
+                        <p class="text-lg text-muted leading-relaxed mb-8">
+                            I'm Bran D. A specialized developer and community strategist. Through Bran D Studio, I empower gaming brands to scale across Discord, Roblox, FiveM, and Minecraft.
+                        </p>
+                        <div class="flex gap-10">
+                            <div>
+                                <div class="text-3xl font-black text-[#c5a47e]">50+</div>
+                                <div class="mono text-[10px] opacity-40 tracking-widest">PROJECTS</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-black text-[#c5a47e]">1M+</div>
+                                <div class="mono text-[10px] opacity-40 tracking-widest">PLAYERS</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Work Availability HUD -->
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-8 relative overflow-hidden group/hud">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-[#c5a47e]"></div>
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between">
+                                <span class="mono text-[10px] text-muted uppercase tracking-widest">Availability</span>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_#22c55e]"></div>
+                                    <span class="mono text-[10px] text-green-500 uppercase font-bold">Available for Remote Work</span>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <span class="mono text-[10px] text-muted uppercase tracking-widest">Work Model</span>
+                                <div class="text-xs font-black uppercase text-main tracking-widest bg-white/5 p-3 border border-white/10 rounded-lg">Full-Stack Development</div>
+                            </div>
+                            <div class="space-y-2">
+                                <span class="mono text-[10px] text-muted uppercase tracking-widest">Open For</span>
+                                <div class="text-xs font-black uppercase text-main tracking-widest bg-white/5 p-3 border border-white/10 rounded-lg">Custom Solutions & Strategic Partnerships</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: SERVICES -->
+        <section class="section-slide align-top-mobile">
+            <div class="w-full max-w-7xl mx-auto relative">
+                <div id="specialization-header" class="text-center mb-12 mt-6">
+                    <h2 class="text-3xl md:text-4xl font-black uppercase tracking-widest">
+                        <span class="text-muted text-2xl">Our</span> Specialization
+                    </h2>
+                    <p class="text-muted uppercase tracking-[0.3em] text-[10px] mt-2">Technical Development & Strategy</p>
+                </div>
+                
+                <div id="specialization-main-view" class="grid md:grid-cols-3 gap-8 -mt-4">
+                    <!-- GAME DEV CATEGORY -->
+                    <div onclick="drillDownGameDev()" class="glass-card p-10 text-center cursor-pointer group flex flex-col relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[#c5a47e]/0 group-hover:bg-[#c5a47e]/5 transition duration-500"></div>
+                        <i class="fas fa-gamepad text-5xl text-[#c5a47e] mb-8 group-hover:scale-110 transition duration-300"></i>
+                        <h3 class="text-2xl font-black mb-4 uppercase">Game Dev</h3>
+                        <p class="text-sm text-muted mb-8 uppercase tracking-widest font-bold">Roblox • GTA V • Minecraft</p>
+                        <div class="mt-auto pt-4 border-t border-white/10">
+                            <span class="text-[#c5a47e] font-black text-[11px] uppercase tracking-[0.2em] animate-pulse">
+                                [ CLICK TO EXPLORE ]
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- WEB DEVELOPMENT CATEGORY -->
+                    <div onclick="drillDownWebDev()" class="glass-card p-10 text-center cursor-pointer group flex flex-col relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[#c5a47e]/0 group-hover:bg-[#c5a47e]/5 transition duration-500"></div>
+                        <i class="fas fa-code text-5xl text-[#c5a47e] mb-8 group-hover:scale-110 transition duration-300"></i>
+                        <h3 class="text-2xl font-black mb-4 uppercase">Web Development</h3>
+                        <p class="text-sm text-muted mb-8 uppercase tracking-widest font-bold">Portfolio • E-Commerce • Apps</p>
+                        <div class="mt-auto pt-4 border-t border-white/10">
+                            <span class="text-[#c5a47e] font-black text-[11px] uppercase tracking-[0.2em] animate-pulse">
+                                [ CLICK TO EXPLORE ]
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- GROWTH CATEGORY -->
+                    <div onclick="drillDownGrowth()" class="glass-card p-10 text-center cursor-pointer group flex flex-col relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[#c5a47e]/0 group-hover:bg-[#c5a47e]/5 transition duration-500"></div>
+                        <i class="fas fa-chart-line text-5xl text-[#c5a47e] mb-8 group-hover:scale-110 transition duration-300"></i>
+                        <h3 class="text-2xl font-black mb-4 uppercase">Growth</h3>
+                        <p class="text-sm text-muted mb-8 uppercase tracking-widest font-bold">Discord • Marketing • Strategy</p>
+                        <div class="mt-auto pt-4 border-t border-white/10">
+                            <span class="text-[#c5a47e] font-black text-[11px] uppercase tracking-[0.2em] animate-pulse">
+                                [ CLICK TO EXPLORE ]
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GROWTH DRILL DOWN VIEW -->
+                <div id="specialization-growth-view" class="hidden view-transition flex-col justify-center min-h-[70vh] py-12">
+                    <div class="flex items-center justify-between mb-8">
+                        <button onclick="resetSpecialization()" class="text-[10px] font-black uppercase tracking-widest text-muted hover:text-main transition"><i class="fas fa-arrow-left mr-2"></i> Back to Categories</button>
+                        <h3 class="text-xl font-black uppercase tracking-widest accent">Growth Solutions</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- DISCORD GROWTH CATEGORY -->
+                        <div onclick="openGallery('discord')" class="glass-card p-0 overflow-hidden group cursor-pointer h-full flex flex-col stagger-item">
+                            <div class="h-40 overflow-hidden relative">
+                                <div class="asset-grid-overlay"></div>
+                                <div class="asset-border-lines"></div>
+                                <img src="assets/Growth/discord growth.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-[#c5a47e]/20 group-hover:bg-transparent transition duration-500"></div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-black uppercase mb-1">Discord Growth</h4>
+                                <p class="text-[10px] text-muted leading-relaxed uppercase tracking-widest font-bold">Community Scaling • Ads • <span class="accent">+ More Soon</span></p>
+                            </div>
+                        </div>
+                        <!-- DIGITAL MARKETING CATEGORY -->
+                        <div class="glass-card p-0 overflow-hidden group h-full flex flex-col stagger-item opacity-80">
+                            <div class="h-40 overflow-hidden relative">
+                                <div class="asset-grid-overlay"></div>
+                                <div class="asset-border-lines"></div>
+                                <img src="assets/Growth/Digital Marketing.png" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition duration-500 flex items-center justify-center">
+                                    <span class="mono text-[10px] tracking-[0.5em] text-white border border-white/20 px-4 py-2 bg-black/50 backdrop-blur-sm">COMING SOON</span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-black uppercase mb-1 opacity-50">Digital Marketing</h4>
+                                <p class="text-[10px] text-muted leading-relaxed uppercase tracking-widest font-bold">Strategy • SEO • <span class="accent">Initializing...</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WEB DEVELOPMENT DRILL DOWN VIEW -->
+                <div id="specialization-webdev-view" class="hidden view-transition flex-col justify-center min-h-[70vh] py-12">
+                    <div class="flex items-center justify-between mb-8">
+                        <button onclick="resetSpecialization()" class="text-[10px] font-black uppercase tracking-widest text-muted hover:text-main transition"><i class="fas fa-arrow-left mr-2"></i> Back to Categories</button>
+                        <h3 class="text-xl font-black uppercase tracking-widest accent">Web Development Services</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- PORTFOLIO -->
+                        <div onclick="openGallery('portfolio')" class="glass-card p-0 overflow-hidden group cursor-pointer h-full flex flex-col stagger-item">
+                            <div class="h-40 overflow-hidden relative">
+                                <div class="asset-grid-overlay"></div>
+                                <div class="asset-border-lines"></div>
+                                <img src="assets/Web Development/Portfolio/Portfolio.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-[#c5a47e]/20 group-hover:bg-transparent transition duration-500"></div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-black uppercase mb-1">Portfolio Sites</h4>
+                                <p class="text-[10px] text-muted leading-relaxed uppercase tracking-widest font-bold">Modern & Responsive • <span class="accent">+ More Soon</span></p>
+                            </div>
+                        </div>
+                        <!-- E-COMMERCE -->
+                        <div onclick="openGallery('ecommerce')" class="glass-card p-0 overflow-hidden group cursor-pointer h-full flex flex-col stagger-item">
+                            <div class="h-40 overflow-hidden relative">
+                                <div class="asset-grid-overlay"></div>
+                                <div class="asset-border-lines"></div>
+                                <img src="assets/Web Development/E-Commerce/ecommerce-website-designs-2-1024x768.webp" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-[#c5a47e]/20 group-hover:bg-transparent transition duration-500"></div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-black uppercase mb-1">E-Commerce</h4>
+                                <p class="text-[10px] text-muted leading-relaxed uppercase tracking-widest font-bold">Digital Storefronts • <span class="accent">+ More Soon</span></p>
+                            </div>
+                        </div>
+                        <!-- WEB APPS -->
+                        <div class="glass-card p-0 overflow-hidden group h-full flex flex-col stagger-item opacity-80">
+                            <div class="h-40 overflow-hidden relative">
+                                <div class="asset-grid-overlay"></div>
+                                <div class="asset-border-lines"></div>
+                                <img src="assets/Web Development/Web App/images" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                                <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition duration-500 flex items-center justify-center">
+                                    <span class="mono text-[10px] tracking-[0.5em] text-white border border-white/20 px-4 py-2 bg-black/50 backdrop-blur-sm">COMING SOON</span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-black uppercase mb-1 opacity-50">Custom Web Apps</h4>
+                                <p class="text-[10px] text-muted leading-relaxed uppercase tracking-widest font-bold">Full-Stack • <span class="accent">Initializing...</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GAME DEV DRILL DOWN VIEW -->
+                <div id="specialization-gamedev-view" class="hidden view-transition flex-col justify-center">
+                    <div class="flex items-center justify-between mb-8">
+                        <button onclick="resetSpecialization()" class="text-[10px] font-black uppercase tracking-widest text-muted hover:text-main transition"><i class="fas fa-arrow-left mr-2"></i> Back to Categories</button>
+                        <h3 class="text-xl font-black uppercase tracking-widest accent">Game Development Platforms</h3>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- ROBLOX -->
+                        <div onclick="openGallery('roblox')" class="glass-card p-0 overflow-hidden group cursor-pointer h-full flex flex-col stagger-item stagger-delay-1">
+                            <div class="h-40 overflow-hidden relative">
+                                <div class="asset-grid-overlay"></div>
+                                <div class="asset-border-lines"></div>
+                                <img src="assets/Roblox/main_roblox.webp" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-[#c5a47e]/20 group-hover:bg-transparent transition duration-500"></div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-black uppercase mb-1">Roblox</h4>
+                                <p class="text-[10px] text-muted leading-relaxed uppercase tracking-widest font-bold">Advanced Lua Engineering</p>
+                            </div>
+                        </div>
+                        <!-- GTA V -->
+                        <div onclick="openGallery('gtav')" class="glass-card p-0 overflow-hidden group cursor-pointer h-full flex flex-col stagger-item stagger-delay-2">
+                            <div class="h-40 overflow-hidden relative">
+                                <div class="asset-grid-overlay"></div>
+                                <div class="asset-border-lines"></div>
+                                <img src="assets/GTA V/main_better.webp" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-[#c5a47e]/20 group-hover:bg-transparent transition duration-500"></div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-black uppercase mb-1">GTA V</h4>
+                                <p class="text-[10px] text-muted leading-relaxed uppercase tracking-widest font-bold">FiveM Ecosystem Design</p>
+                            </div>
+                        </div>
+                        <!-- MINECRAFT -->
+                        <div onclick="openGallery('minecraft')" class="glass-card p-0 overflow-hidden group cursor-pointer h-full flex flex-col stagger-item stagger-delay-3">
+                            <div class="h-40 overflow-hidden relative">
+                                <div class="asset-grid-overlay"></div>
+                                <div class="asset-border-lines"></div>
+                                <img src="assets/Minecraft/main.webp" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-[#c5a47e]/20 group-hover:bg-transparent transition duration-500"></div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-black uppercase mb-1">Minecraft</h4>
+                                <p class="text-[10px] text-muted leading-relaxed uppercase tracking-widest font-bold">Technical Plugin Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GALLERY MODAL -->
+        <div id="gallery-modal" class="fixed inset-0 z-[2000] hidden flex items-center justify-center p-2 md:p-8">
+            <div class="absolute inset-0 bg-black/98 backdrop-blur-2xl" onclick="closeGallery()"></div>
+            
+            <div class="relative w-full max-w-5xl h-[90vh] md:h-[85vh] flex flex-col gap-4 md:gap-6">
+                <!-- Close Button -->
+                <button onclick="closeGallery()" class="absolute -top-10 md:-top-12 right-0 md:right-0 text-main/50 hover:text-main transition text-2xl md:text-3xl z-[2100]">
+                    <i class="fas fa-times"></i>
+                </button>
+
+                <!-- MAIN DISPLAY -->
+                <div class="flex-grow bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex items-center justify-center relative shadow-2xl group/display">
+                    <!-- Nav Arrows -->
+                    <button id="gallery-prev" onclick="changeAsset(-1)" class="absolute left-2 md:left-4 z-10 w-10 h-10 md:w-12 md:h-12 bg-black/50 hover:bg-[#c5a47e] rounded-full flex items-center justify-center text-main opacity-100 md:opacity-0 group-hover/display:opacity-100 transition-all duration-300 md:-translate-x-4 md:group-hover/display:translate-x-0">
+                        <i class="fas fa-chevron-left text-sm md:text-base"></i>
+                    </button>
+                    
+                    <div id="gallery-main-display" class="w-full h-full flex items-center justify-center p-2"></div>
+
+                    <button id="gallery-next" onclick="changeAsset(1)" class="absolute right-2 md:right-4 z-10 w-10 h-10 md:w-12 md:h-12 bg-black/50 hover:bg-[#c5a47e] rounded-full flex items-center justify-center text-main opacity-100 md:opacity-0 group-hover/display:opacity-100 transition-all duration-300 md:translate-x-4 md:group-hover/display:translate-x-0">
+                        <i class="fas fa-chevron-right text-sm md:text-base"></i>
+                    </button>
+                </div>
+
+                <!-- THUMBNAILS -->
+                <div class="h-20 md:h-24 flex gap-3 md:gap-4 overflow-x-auto custom-scrollbar pb-2 px-2 scroll-smooth" id="gallery-thumbnails"></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: WHY US -->
+        <section class="section-slide align-top-mobile">
+            <div class="glass-card max-w-6xl relative">
+                <h2 class="text-3xl md:text-4xl font-black mb-16 uppercase text-center tracking-tight">
+                    <span class="text-muted">Why</span> 
+                    <span class="text-main tracking-widest">Bran</span> 
+                    <span class="accent">D</span> 
+                    <span class="text-muted">Studio</span>
+                </h2>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="space-y-6">
+                        <div class="w-14 h-14 bg-[#c5a47e] rounded-2xl flex items-center justify-center shadow-lg shadow-[#c5a47e]/20">
+                            <i class="fas fa-bolt text-black text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-black uppercase text-main mb-2">Fast Delivery</h4>
+                            <p class="text-sm text-muted leading-relaxed">Quick turnaround without sacrificing quality. Built for speed.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="w-14 h-14 bg-[#c5a47e] rounded-2xl flex items-center justify-center shadow-lg shadow-[#c5a47e]/20">
+                            <i class="fas fa-shield-halved text-black text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-black uppercase text-main mb-2">Professional Support</h4>
+                            <p class="text-sm text-muted leading-relaxed">Reliable communication and long-term project support after delivery.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="w-14 h-14 bg-[#c5a47e] rounded-2xl flex items-center justify-center shadow-lg shadow-[#c5a47e]/20">
+                            <i class="fas fa-wand-magic-sparkles text-black text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-black uppercase text-main mb-2">Custom Solutions</h4>
+                            <p class="text-sm text-muted leading-relaxed">Every project is uniquely engineered for your community goals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-slide">
+            <div class="text-center relative">
+                <h2 class="text-5xl md:text-7xl font-black mb-12 uppercase tracking-tighter">
+                    <span class="text-muted text-3xl md:text-5xl">Ready to</span> <span class="accent">Scale?</span>
+                </h2>
+                <div class="flex flex-wrap justify-center gap-8 mb-12">
+                    <a href="https://discord.com/invite/kxkyzNun9J" target="_blank" class="px-12 py-5 bg-[#c5a47e] text-main font-black rounded-full hover:scale-110 transition-all uppercase tracking-widest text-sm shadow-2xl shadow-[#c5a47e]/20">
+                        Join Discord
+                    </a>
+                    <a href="mailto:contact@brand.com" class="px-12 py-5 border border-white/20 hover:border-[#c5a47e] text-main font-black rounded-full hover:scale-110 transition-all uppercase tracking-widest text-sm">
+                        Direct Email
+                    </a>
+                </div>
+                
+                <div class="mt-20 mono text-[10px] opacity-20 uppercase tracking-[1em]">© 2026 BRAN <span class="accent">D</span> STUDIO</div>
+            </div>
+
+            <!-- TOS / INFO MODAL -->
+            <div id="info-modal" class="info-modal" onclick="toggleInfoModal()">
+                <div class="info-content" onclick="event.stopPropagation()">
+                    <button onclick="toggleInfoModal()" class="info-close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    
+                    <h3>Project Protocol</h3>
+                    
+                    <div class="info-section">
+                        <h4>01. Clear Requirements Before Starting</h4>
+                        <p>All project details, features, design preferences, and content must be provided before development begins. Major changes after approval may require additional time and cost.</p>
+                    </div>
+
+                    <div class="info-divider"></div>
+
+                    <div class="info-section">
+                        <h4>02. Payment Structure</h4>
+                        <p>A deposit is required before work starts. Final files, deployment, or transfer will only be delivered after full payment is completed.</p>
+                    </div>
+
+                    <div class="info-divider"></div>
+
+                    <div class="info-section">
+                        <h4>03. Revision Limits</h4>
+                        <p>The project includes a limited number of revisions. Extra revisions or redesign requests outside the agreed scope may incur additional charges.</p>
+                    </div>
+
+                    <div class="info-divider"></div>
+
+                    <div class="info-section">
+                        <h4>04. Communication & Response Time</h4>
+                        <p>Clients should respond to questions, approvals, and feedback promptly to avoid delays in the project timeline.</p>
+                    </div>
+
+                    <div class="info-divider"></div>
+
+                    <div class="info-section">
+                        <h4>05. Ownership & Usage</h4>
+                        <p>The completed website becomes the client’s property after full payment. The developer may showcase the project in their portfolio unless otherwise agreed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Info Button -->
+    <button onclick="toggleInfoModal()" class="info-btn">
+        <i class="fas fa-info text-xs"></i>
+    </button>
+
+    <!-- NAVIGATION DOTS -->
+    <div class="nav-dots">
+        <div class="dot active" onclick="scrollToSlide(0)"></div>
+        <div class="dot" onclick="scrollToSlide(1)"></div>
+        <div class="dot" onclick="scrollToSlide(2)"></div>
+        <div class="dot" onclick="scrollToSlide(3)"></div>
+        <div class="dot" onclick="scrollToSlide(4)"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
